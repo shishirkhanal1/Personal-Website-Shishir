@@ -6,5 +6,9 @@ export default defineConfig({
   integrations: [tailwind({
     applyBaseStyles: false,
   })],
-  site: 'https://khanalshishir.com.np'
+  site: 'https://khanalshishir.com.np',
+  trailingSlash: 'always',
+  build: {
+    format: 'directory',
+  },
 });

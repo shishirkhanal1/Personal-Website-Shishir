@@ -60,24 +60,20 @@ const milestones = [
 const profilePageSchema = {
   "@context": "https://schema.org",
   "@type": "ProfilePage",
+  "url": "https://khanalshishir.com.np/about/",
   "mainEntity": {
-    "@type": "Person",
-    "name": "Shishir Khanal",
-    "url": "https://khanalshishir.com.np/about",
-    "image": "https://khanalshishir.com.np/images/shishir-profile.jpg",
-    "jobTitle": "Growth Consultant & Digital Marketing Strategist",
-    "sameAs": [
-      "https://wa.me/9779813978652",
-      "https://github.com/shishirkhanal1"
-    ]
+    "@id": "https://khanalshishir.com.np/#person"
   }
 };
 ---
 
 <Layout
   title="About Shishir Khanal | Digital Marketing Strategist & Growth Consultant"
-  description="Learn about Shishir Khanal — his philosophy, experience leading marketing teams, and background across startups, healthcare, education, and e-commerce in Nepal."
-  currentPath="/about"
+  description="Meet Shishir Khanal — Digital Marketing Strategist & Growth Consultant in Kathmandu, Nepal scaling healthcare, education, SaaS, and D2C brands with data-driven systems."
+  keywords="about Shishir Khanal, marketing consultant Nepal, digital marketing leader Kathmandu, growth strategist bio, marketing team leadership Nepal"
+  imageAlt="About Shishir Khanal — Growth Consultant and Digital Marketing Strategist"
+  currentPath="/about/"
+  type="profile"
   schema={profilePageSchema}
 >
   <!-- Page Header -->
@@ -195,13 +191,13 @@ const profilePageSchema = {
           <!-- CTAs -->
           <div class="pt-4 flex flex-wrap items-center gap-4">
             <a
-              href="/services"
+              href="/services/"
               class="px-6 py-3 rounded-xl bg-cyan text-black font-mono font-bold text-xs uppercase tracking-wider hover:shadow-glow-cyan transition-all"
             >
               Explore Propulsion Engines
             </a>
             <a
-              href="/contact"
+              href="/contact/"
               class="px-6 py-3 rounded-xl bg-dark-900 border border-white/15 text-white font-mono font-bold text-xs uppercase tracking-wider hover:border-cyan hover:text-cyan transition-all"
             >
               Initiate Transmission
@@ -295,7 +291,7 @@ const profilePageSchema = {
       </p>
       <div>
         <a
-          href="/contact"
+          href="/contact/"
           class="px-8 py-3.5 rounded-xl bg-cyan text-black font-mono font-bold text-sm uppercase tracking-wider hover:shadow-glow-cyan transition-all inline-block"
         >
           Book a Growth Consultation →

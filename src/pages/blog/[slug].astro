@@ -22,8 +22,15 @@ const renderedContent = renderMarkdown(post.content);
 const otherPosts = blogPosts.filter((p) => p.slug !== post.slug).slice(0, 2);
 
 const siteUrl = 'https://khanalshishir.com.np';
-const postUrl = `${siteUrl}/blog/${post.slug}`;
+const postUrl = `${siteUrl}/blog/${post.slug}/`;
 const imageUrl = `${siteUrl}${post.coverImage}`;
+
+// Convert human-readable publishDate (e.g., "November 20, 2026") to ISO 8601
+const parsedDate = new Date(`${post.publishDate} 10:00:00 GMT+0545`);
+const isoPublishDate = Number.isNaN(parsedDate.getTime())
+  ? '2026-11-03T10:00:00+05:45'
+  : parsedDate.toISOString().replace(/\.\d{3}Z$/, 'Z');
+const wordCount = post.content.trim().split(/\s+/).length;
 
 const combinedKeywords = Array.from(new Set([...post.tags, ...(post.targetKeywords || [])])).join(', ');
 
@@ -34,22 +41,15 @@ const articleSchema: Record<string, any> = {
   "description": post.metaDescription || post.excerpt,
   "image": imageUrl,
   "url": postUrl,
-  "datePublished": "2026-11-03T10:00:00+05:45",
-  "dateModified": "2026-11-03T10:00:00+05:45",
+  "datePublished": isoPublishDate,
+  "dateModified": isoPublishDate,
+  "articleSection": post.category,
+  "wordCount": wordCount,
   "author": {
-    "@type": "Person",
-    "name": "Shishir Khanal",
-    "url": siteUrl,
-    "jobTitle": "Digital Marketing Strategist & Growth Consultant"
+    "@id": `${siteUrl}/#person`
   },
   "publisher": {
-    "@type": "Person",
-    "name": "Shishir Khanal",
-    "url": siteUrl,
-    "logo": {
-      "@type": "ImageObject",
-      "url": `${siteUrl}/images/shishir-profile.jpg`
-    }
+    "@id": `${siteUrl}/#person`
   },
   "mainEntityOfPage": {
     "@type": "WebPage",
@@ -76,8 +76,8 @@ if (post.faqs && post.faqs.length > 0) {
 }
 
 const breadcrumbs = [
-  { name: 'Home', url: siteUrl },
-  { name: 'Blog', url: `${siteUrl}/blog` },
+  { name: 'Home', url: `${siteUrl}/` },
+  { name: 'Blog', url: `${siteUrl}/blog/` },
   { name: post.title, url: postUrl }
 ];
 ---
@@ -86,8 +86,13 @@ const breadcrumbs = [
   title={post.metaTitle || `${post.title} | Shishir Khanal`}
   description={post.metaDescription || post.excerpt}
   image={post.coverImage}
-  currentPath={`/blog/${post.slug}`}
+  imageAlt={post.title}
+  currentPath={`/blog/${post.slug}/`}
   type="article"
+  publishedTime={isoPublishDate}
+  modifiedTime={isoPublishDate}
+  articleSection={post.category}
+  articleTags={post.tags}
   schema={schemasToInject}
   breadcrumbs={breadcrumbs}
   keywords={combinedKeywords}
@@ -99,7 +104,7 @@ const breadcrumbs = [
       <nav class="flex items-center gap-2 text-xs font-mono text-slate-400 mb-8 overflow-x-auto whitespace-nowrap">
         <a href="/" class="hover:text-cyan transition-colors">Home</a>
         <span>/</span>
-        <a href="/blog" class="hover:text-cyan transition-colors">Blog</a>
+        <a href="/blog/" class="hover:text-cyan transition-colors">Blog</a>
         <span>/</span>
         <span class="text-cyan truncate max-w-[280px] sm:max-w-md">{post.title}</span>
       </nav>
@@ -296,9 +301,9 @@ const breadcrumbs = [
             Based in Kathmandu, Nepal. I architect scalable customer acquisition engines, deploy high-converting creative testing frameworks, and advise founders across South Asia and global markets.
           </p>
           <div class="pt-2 flex flex-wrap justify-center sm:justify-start gap-4 text-xs font-mono">
-            <a href="/about" class="text-cyan hover:underline">Full Bio & Trajectory →</a>
-            <a href="/services" class="text-slate-300 hover:text-white">Services & Strategy →</a>
-            <a href="/contact" class="text-emerald-400 hover:underline">Get in Touch →</a>
+            <a href="/about/" class="text-cyan hover:underline">Full Bio & Trajectory →</a>
+            <a href="/services/" class="text-slate-300 hover:text-white">Services & Strategy →</a>
+            <a href="/contact/" class="text-emerald-400 hover:underline">Get in Touch →</a>
           </div>
         </div>
       </div>
@@ -310,7 +315,7 @@ const breadcrumbs = [
             <h3 class="font-display font-bold text-2xl text-white">
               More Growth Case Studies
             </h3>
-            <a href="/blog" class="text-xs font-mono text-cyan hover:underline">
+            <a href="/blog/" class="text-xs font-mono text-cyan hover:underline">
               View All Insights →
             </a>
           </div>
@@ -318,7 +323,7 @@ const breadcrumbs = [
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
             {otherPosts.map((op) => (
               <a
-                href={`/blog/${op.slug}`}
+                href={`/blog/${op.slug}/`}
                 class="glass-card-hover p-5 rounded-2xl group flex flex-col justify-between"
               >
                 <div>

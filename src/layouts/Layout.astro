@@ -12,9 +12,14 @@ interface Props {
   title?: string;
   description?: string;
   image?: string;
+  imageAlt?: string;
   currentPath?: string;
   type?: 'website' | 'profile' | 'article';
   keywords?: string;
+  publishedTime?: string;
+  modifiedTime?: string;
+  articleSection?: string;
+  articleTags?: string[];
   schema?: Record<string, any> | Record<string, any>[];
   breadcrumbs?: BreadcrumbItem[];
 }
@@ -23,28 +28,37 @@ const {
   title = "Shishir Khanal | Digital Marketing Strategist & Growth Consultant in Nepal",
   description = "Shishir Khanal is a Digital Marketing Strategist and Growth Consultant in Kathmandu, Nepal helping businesses, startups, and institutions scale through performance marketing, full-funnel strategy, and SEO.",
   image = "/images/shishir-profile.jpg",
+  imageAlt,
   currentPath = Astro.url.pathname,
   type = "website",
   keywords = "Shishir Khanal, digital marketing Nepal, marketing strategist Kathmandu, growth consultant Nepal, SEO Nepal, performance marketing Nepal, brand building Nepal, content strategy, Meta ads Nepal, Google ads Nepal, khanalshishir.com.np",
+  publishedTime,
+  modifiedTime,
+  articleSection,
+  articleTags,
   schema,
   breadcrumbs,
 } = Astro.props;
 
 const siteUrl = 'https://khanalshishir.com.np';
-const canonicalURL = new URL(Astro.url.pathname, siteUrl);
+const normalizedPath = Astro.url.pathname === '/' || Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
+const canonicalURL = new URL(normalizedPath, siteUrl).toString();
 const ogImageUrl = new URL(image, siteUrl).toString();
+const resolvedImageAlt = imageAlt || title;
 
 // Generate dynamic breadcrumb schema
 const defaultBreadcrumbs: BreadcrumbItem[] = [
-  { name: 'Home', url: siteUrl }
+  { name: 'Home', url: `${siteUrl}/` }
 ];
 
 if (currentPath.startsWith('/about')) {
-  defaultBreadcrumbs.push({ name: 'About', url: `${siteUrl}/about` });
+  defaultBreadcrumbs.push({ name: 'About', url: `${siteUrl}/about/` });
 } else if (currentPath.startsWith('/services')) {
-  defaultBreadcrumbs.push({ name: 'Services', url: `${siteUrl}/services` });
+  defaultBreadcrumbs.push({ name: 'Services', url: `${siteUrl}/services/` });
+} else if (currentPath.startsWith('/blog')) {
+  defaultBreadcrumbs.push({ name: 'Blog', url: `${siteUrl}/blog/` });
 } else if (currentPath.startsWith('/contact')) {
-  defaultBreadcrumbs.push({ name: 'Contact', url: `${siteUrl}/contact` });
+  defaultBreadcrumbs.push({ name: 'Contact', url: `${siteUrl}/contact/` });
 }
 
 const activeBreadcrumbs = breadcrumbs || defaultBreadcrumbs;
@@ -184,6 +198,7 @@ const combinedSchemas = [
     <meta name="author" content="Shishir Khanal" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <link rel="canonical" href={canonicalURL} />
+    <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
 
     <!-- Local & Geographic SEO Meta Tags -->
     <meta name="geo.region" content="NP-BA" />
@@ -201,8 +216,23 @@ const combinedSchemas = [
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:type" content="image/jpeg" />
-    <meta property="og:image:alt" content="Shishir Khanal - Digital Marketing Strategist & Growth Consultant" />
+    <meta property="og:image:alt" content={resolvedImageAlt} />
     <meta property="og:locale" content="en_US" />
+    {type === 'article' && publishedTime && (
+      <meta property="article:published_time" content={publishedTime} />
+    )}
+    {type === 'article' && modifiedTime && (
+      <meta property="article:modified_time" content={modifiedTime} />
+    )}
+    {type === 'article' && (
+      <meta property="article:author" content="https://khanalshishir.com.np/about/" />
+    )}
+    {type === 'article' && articleSection && (
+      <meta property="article:section" content={articleSection} />
+    )}
+    {type === 'article' && articleTags && articleTags.map((tag) => (
+      <meta property="article:tag" content={tag} />
+    ))}
 
     <!-- Twitter Cards -->
     <meta name="twitter:card" content="summary_large_image" />
@@ -210,7 +240,7 @@ const combinedSchemas = [
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageUrl} />
-    <meta name="twitter:image:alt" content="Shishir Khanal" />
+    <meta name="twitter:image:alt" content={resolvedImageAlt} />
 
     <!-- Theme Colors -->
     <meta name="theme-color" content="#06080d" />

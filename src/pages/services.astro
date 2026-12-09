@@ -92,25 +92,31 @@ const serviceSchema = {
   "@context": "https://schema.org",
   "@type": "ItemList",
   "name": "Shishir Khanal Marketing Propulsion Engines",
+  "url": "https://khanalshishir.com.np/services/",
   "itemListElement": engines.map((eng, idx) => ({
     "@type": "Service",
     "position": idx + 1,
     "name": eng.title,
+    "serviceType": eng.badge,
     "description": eng.description,
+    "url": "https://khanalshishir.com.np/services/",
     "provider": {
-      "@type": "Person",
-      "name": "Shishir Khanal",
-      "url": "https://khanalshishir.com.np"
+      "@id": "https://khanalshishir.com.np/#person"
     },
-    "areaServed": "Worldwide"
+    "areaServed": [
+      { "@type": "Country", "name": "Nepal" },
+      { "@type": "AdministrativeArea", "name": "Worldwide" }
+    ]
   }))
 };
 ---
 
 <Layout
   title="Digital Marketing Services & Growth Consulting | Shishir Khanal"
-  description="Explore Shishir Khanal's 6 Core Marketing Propulsion Engines: Digital Strategy, Performance Ads, Brand Building, Storytelling, Leadership, and Growth Consulting."
-  currentPath="/services"
+  description="Explore Shishir Khanal's 6 Marketing Propulsion Engines in Nepal: Digital Strategy, Meta & Google Ads, Brand Positioning, Content Storytelling, Team Leadership & CRO."
+  keywords="digital marketing services Nepal, SEO services Kathmandu, performance marketing agency Nepal, brand building consultant Nepal, Meta ads management Nepal, growth consulting"
+  imageAlt="Digital Marketing Services and Growth Consulting by Shishir Khanal"
+  currentPath="/services/"
   schema={serviceSchema}
 >
   <!-- Page Header -->
@@ -252,7 +258,7 @@ const serviceSchema = {
       </p>
       <div>
         <a
-          href="/contact"
+          href="/contact/"
           class="px-8 py-4 rounded-xl bg-cyan text-black font-mono font-bold text-sm uppercase tracking-wider hover:shadow-glow-cyan transition-all inline-block"
         >
           Initialize Transmission →

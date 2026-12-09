@@ -11,7 +11,7 @@ const { post, compact = false } = Astro.props;
 
 <article class="glass-card-hover group flex flex-col h-full overflow-hidden transition-all duration-300">
   <!-- Card Image & Overlay Badges -->
-  <a href={`/blog/${post.slug}`} class="relative block overflow-hidden aspect-[16/9] bg-dark-950">
+  <a href={`/blog/${post.slug}/`} class="relative block overflow-hidden aspect-[16/9] bg-dark-950">
     <img
       src={post.coverImage}
       alt={post.title}
@@ -53,7 +53,7 @@ const { post, compact = false } = Astro.props;
       </div>
 
       <h3 class="font-display font-bold text-lg sm:text-xl text-white group-hover:text-cyan transition-colors line-clamp-2 leading-snug">
-        <a href={`/blog/${post.slug}`}>
+        <a href={`/blog/${post.slug}/`}>
           {post.title}
         </a>
       </h3>
@@ -88,7 +88,7 @@ const { post, compact = false } = Astro.props;
         </div>
 
         <a
-          href={`/blog/${post.slug}`}
+          href={`/blog/${post.slug}/`}
           class="inline-flex items-center gap-1 text-xs font-mono font-bold text-cyan hover:underline group/link"
         >
           <span>Read Case</span>

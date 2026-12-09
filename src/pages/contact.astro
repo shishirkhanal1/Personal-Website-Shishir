@@ -20,6 +20,15 @@ const faqs = [
     a: 'Yes. While based in Kathmandu, Nepal, I collaborate seamlessly with founders, marketing heads, and distributed teams globally across multiple timezones.'
   }
 ];
+const contactPageSchema = {
+  "@context": "https://schema.org",
+  "@type": "ContactPage",
+  "name": "Contact Shishir Khanal | Growth Consultant & Digital Marketer",
+  "url": "https://khanalshishir.com.np/contact/",
+  "mainEntity": {
+    "@id": "https://khanalshishir.com.np/#person"
+  }
+};
 const faqSchema = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
@@ -36,9 +45,11 @@ const faqSchema = {
 
 <Layout
   title="Contact Shishir Khanal | Hire Growth Consultant & Digital Marketer in Nepal"
-  description="Connect directly with Shishir Khanal — Digital Marketing Strategist & Growth Consultant based in Kathmandu, Nepal. Contact via Email, WhatsApp, or direct transmission."
-  currentPath="/contact"
-  schema={faqSchema}
+  description="Hire Shishir Khanal — Digital Marketing Strategist & Growth Consultant in Kathmandu, Nepal. Connect via email, WhatsApp (+977 9813978652), or book a growth audit."
+  keywords="hire digital marketer Nepal, contact Shishir Khanal, marketing consultant Kathmandu phone, SEO consultant Nepal contact, growth marketing consultation"
+  imageAlt="Contact Shishir Khanal — Digital Marketing Strategist in Kathmandu, Nepal"
+  currentPath="/contact/"
+  schema={[contactPageSchema, faqSchema]}
 >
   <!-- Page Header -->
   <section class="pt-16 pb-16 md:pt-24 md:pb-20 border-b border-white/10 relative overflow-hidden">

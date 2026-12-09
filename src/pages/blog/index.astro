@@ -10,13 +10,13 @@ const blogIndexSchema = {
   "@type": "CollectionPage",
   "name": "Growth Case Studies & Marketing Insights | Shishir Khanal",
   "description": "Original growth marketing case studies, viral distribution strategies, AI workflows, and full-funnel architectures by Shishir Khanal.",
-  "url": "https://khanalshishir.com.np/blog",
+  "url": "https://khanalshishir.com.np/blog/",
   "mainEntity": {
     "@type": "ItemList",
     "itemListElement": blogPosts.map((post, idx) => ({
       "@type": "ListItem",
       "position": idx + 1,
-      "url": `https://khanalshishir.com.np/blog/${post.slug}`,
+      "url": `https://khanalshishir.com.np/blog/${post.slug}/`,
       "name": post.title
     }))
   }
@@ -25,8 +25,11 @@ const blogIndexSchema = {
 
 <Layout
   title="Blog & Growth Case Studies | Shishir Khanal"
-  description="Explore original growth marketing case studies, AI content workflows, algorithmic distribution breakdowns, and performance marketing playbooks by Shishir Khanal."
-  currentPath="/blog"
+  description="Explore original growth marketing case studies, AI content workflows, Nepal Premier League brand teardowns, and performance marketing playbooks by Shishir Khanal."
+  keywords="marketing blog Nepal, growth marketing case studies, NPL marketing teardown, GTA VI marketing analysis, AI Instagram growth, Shishir Khanal blog"
+  image={blogPosts[0]?.coverImage || '/images/shishir-profile.jpg'}
+  imageAlt="Growth Case Studies and Marketing Insights by Shishir Khanal"
+  currentPath="/blog/"
   schema={blogIndexSchema}
 >
   <!-- Page Header -->
@@ -93,7 +96,7 @@ const blogIndexSchema = {
       </p>
       <div class="pt-2">
         <a
-          href="/contact"
+          href="/contact/"
           class="px-8 py-3.5 rounded-xl bg-cyan text-black font-mono font-bold text-xs uppercase tracking-wider hover:shadow-glow-cyan transition-all inline-block"
         >
           Initialize Transmission →

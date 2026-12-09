@@ -1,5 +1,19 @@
 User-agent: *
 Allow: /
 
-# Sitemaps
+# AI Search & LLM Crawlers
+User-agent: GPTBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+# Sitemaps & AI Index
 Sitemap: https://khanalshishir.com.np/sitemap.xml
+# LLMs Context: https://khanalshishir.com.np/llms.txt
